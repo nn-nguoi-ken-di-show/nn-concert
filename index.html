@@ -8,17 +8,21 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1e1b4b 0%, #09090b 70%);
+      background: radial-gradient(circle at top, #1e1b4b 0%, #09090b 65%);
       color: #f4f4f5;
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 48px 16px;
+      padding: 48px 16px 64px;
     }
     .container {
       width: 100%;
-      max-width: 440px;
+      max-width: 680px;
       text-align: center;
+    }
+    .profile {
+      max-width: 440px;
+      margin: 0 auto 40px;
     }
     .avatar {
       width: 96px;
@@ -38,19 +42,19 @@
     .bio {
       font-size: 0.95rem;
       color: #a1a1aa;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       line-height: 1.5;
     }
     .links {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
     .link-btn {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 15px 20px;
+      padding: 14px 18px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 14px;
@@ -70,8 +74,54 @@
       color: #a1a1aa;
       font-weight: 400;
     }
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      text-align: left;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .video-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      text-align: left;
+    }
+    .video-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+    }
+    .video-frame iframe,
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .video-info {
+      padding: 14px 16px;
+    }
+    .video-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #ffffff;
+    }
+    .video-meta {
+      font-size: 0.85rem;
+      color: #a1a1aa;
+    }
     footer {
-      margin-top: 36px;
+      margin-top: 44px;
       font-size: 0.8rem;
       color: #71717a;
     }
@@ -79,33 +129,108 @@
 </head>
 <body>
   <main class="container">
-    <!-- Thay đường dẫn ảnh đại diện của bạn vào thuộc tính src -->
-    <img class="avatar" src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=300" alt="người kén đi show" />
+    <section class="profile">
+      <!-- Thay đường dẫn ảnh đại diện của bạn vào src -->
+      <img class="avatar" src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=300" alt="người kén đi show" />
 
-    <h1>người kén đi show</h1>
-    <p class="bio">fancam 4k • lưu giữ khoảnh khắc concert & ánh đèn sân khấu</p>
+      <h1>người kén đi show</h1>
+      <p class="bio">fancam 4k • lưu giữ khoảnh khắc concert & ánh đèn sân khấu</p>
 
-    <!-- Thay các đường link mạng xã hội thật của bạn vào thuộc tính href -->
-    <div class="links">
-      <a class="link-btn" href="https://youtube.com/@yourchannel" target="_blank" rel="noopener">
-        <span>YouTube (Full Stage & Fancam)</span>
-        <span class="link-sub">Xem ngay</span>
-      </a>
-      <a class="link-btn" href="https://tiktok.com/@yourchannel" target="_blank" rel="noopener">
-        <span>TikTok (Clip Highlight)</span>
-        <span class="link-sub">Theo dõi</span>
-      </a>
-      <a class="link-btn" href="https://instagram.com/yourchannel" target="_blank" rel="noopener">
-        <span>Instagram (Ảnh & Lịch đi show)</span>
-        <span class="link-sub">Kết nối</span>
-      </a>
-      <a class="link-btn" href="mailto:emailcuaban@gmail.com">
-        <span>Liên hệ hợp tác / Gửi yêu cầu</span>
-        <span class="link-sub">Email</span>
-      </a>
-    </div>
+      <!-- Thay link mạng xã hội của bạn vào href -->
+      <div class="links">
+        <a class="link-btn" href="https://youtube.com/@yourchannel" target="_blank" rel="noopener">
+          <span>YouTube (Full Stage & Fancam)</span>
+          <span class="link-sub">Xem ngay</span>
+        </a>
+        <a class="link-btn" href="https://tiktok.com/@yourchannel" target="_blank" rel="noopener">
+          <span>TikTok (Clip Highlight)</span>
+          <span class="link-sub">Theo dõi</span>
+        </a>
+        <a class="link-btn" href="https://instagram.com/yourchannel" target="_blank" rel="noopener">
+          <span>Instagram (Ảnh & Lịch đi show)</span>
+          <span class="link-sub">Kết nối</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">kho video concert</h2>
+      <div id="video-list" class="video-list"></div>
+    </section>
 
     <footer>© 2026 người kén đi show</footer>
   </main>
+
+  <script>
+    // ==========================================================
+    // CHỈ CẦN SỬA DANH SÁCH VIDEO Ở ĐÂY MỖI KHI CÓ SHOW MỚI
+    // - url: dán link YouTube (thường hoặc Shorts)
+    //        HOẶC tên tệp mp4 đã tải lên GitHub (vd: "videos/show1.mp4")
+    // ==========================================================
+    const videos = [
+      {
+        title: "Fancam 4K - Tên bài hát mẫu",
+        artist: "Tên nghệ sĩ",
+        date: "12/2026 • TP.HCM",
+        url: "https://www.youtube.com/watch?v=jfKfPfyJRdk"
+      },
+      {
+        title: "Highlight sân khấu - Show mẫu 2",
+        artist: "Tên nghệ sĩ",
+        date: "11/2026 • Hà Nội",
+        url: "https://www.youtube.com/watch?v=5qap5aO4i9A"
+      }
+    ];
+
+    function getYouTubeId(url) {
+      const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : null;
+    }
+
+    const listEl = document.getElementById("video-list");
+
+    videos.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "video-card";
+
+      const frame = document.createElement("div");
+      frame.className = "video-frame";
+
+      const ytId = getYouTubeId(item.url);
+      if (ytId) {
+        const iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube.com/embed/" + ytId;
+        iframe.title = item.title;
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        iframe.loading = "lazy";
+        frame.appendChild(iframe);
+      } else {
+        const video = document.createElement("video");
+        video.src = item.url;
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        frame.appendChild(video);
+      }
+
+      const info = document.createElement("div");
+      info.className = "video-info";
+
+      const title = document.createElement("div");
+      title.className = "video-title";
+      title.textContent = item.title;
+
+      const meta = document.createElement("div");
+      meta.className = "video-meta";
+      meta.textContent = item.artist + " • " + item.date;
+
+      info.appendChild(title);
+      info.appendChild(meta);
+      card.appendChild(frame);
+      card.appendChild(info);
+      listEl.appendChild(card);
+    });
+  </script>
 </body>
 </html>
